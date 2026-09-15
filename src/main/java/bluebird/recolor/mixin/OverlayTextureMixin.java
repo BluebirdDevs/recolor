@@ -2,8 +2,11 @@ package bluebird.recolor.mixin;
 
 import bluebird.recolor.Colors;
 import com.mojang.blaze3d.platform.NativeImage;
-//? if >= 1.21.5 {
-import com.mojang.blaze3d.textures.GpuTextureView;
+//? if > 26.2 {
+import com.mojang.renderpearl.api.textures.GpuTextureView;
+//?} elif >= 1.21.5 {
+/*import com.mojang.blaze3d.textures.GpuTextureView;
+ *///?} else {
 //?} else {
 /*import bluebird.recolor.ReloadListener;
 import com.mojang.blaze3d.systems.RenderSystem;
