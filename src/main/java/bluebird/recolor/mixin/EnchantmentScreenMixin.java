@@ -1,16 +1,22 @@
 package bluebird.recolor.mixin;
 
 import bluebird.recolor.Colors;
-import net.minecraft.client.gui.screens.inventory.EnchantmentScreen;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
-
+//? if >= 26.4 {
+import net.minecraft.client.gui.components.inventory.EnchantmentOptionButton;
+@Mixin(EnchantmentOptionButton.class)
+//?} else {
+/*import net.minecraft.client.gui.screens.inventory.EnchantmentScreen;
 @Mixin(EnchantmentScreen.class)
+*///?}
 public class EnchantmentScreenMixin {
-    //? if >= 26.1 {
-    @ModifyArg(method = "extractBackground", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;text(Lnet/minecraft/client/gui/Font;Ljava/lang/String;III)V"), index = 4)
-    //?} else if >= 1.21.6 {
+    //? if >= 26.4 {
+    @ModifyArg(method = "extractContents", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;text(Lnet/minecraft/client/gui/Font;Ljava/lang/String;III)V"), index = 4)
+    //?} else if >= 26.1 {
+    /*@ModifyArg(method = "extractBackground", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;text(Lnet/minecraft/client/gui/Font;Ljava/lang/String;III)V"), index = 4)
+    *///?} else if >= 1.21.6 {
     /*@ModifyArg(method = "renderBg", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphics;drawString(Lnet/minecraft/client/gui/Font;Ljava/lang/String;III)V"), index = 4)
     *///?}
     //? if >= 1.21.6 {

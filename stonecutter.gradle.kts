@@ -16,7 +16,6 @@ plugins {
 
 stonecutter active file(".sc_active_version")
 
-
 for (version in stonecutter.versions.map { it.version }.distinct()) tasks.register("publish$version") {
 	group = "publishing"
 	dependsOn(stonecutter.tasks.named("publishMods") { metadata.version == version })
@@ -52,16 +51,6 @@ gradle.projectsEvaluated {
 				logger.lifecycle("\n>>> Uploading ${task.project.name}...")
 			}
 		}
-	}
-
-	tasks.findByName("publishDiscordBody") ?.dependsOn(tasks.named("publishDiscordHeader"))
-
-	val shouldWaitForModrinth = findProperty("publish.modrinth")?.toString() == "true"
-	val shouldAnnounceDiscord = findProperty("publish.discord")?.toString() == "true"
-
-	if (shouldAnnounceDiscord && shouldWaitForModrinth) {
-		val allModrinthTasks = subprojects.mapNotNull { it.tasks.findByName("publishModrinth") }
-		tasks.findByName("publishDiscordHeader")?.dependsOn(allModrinthTasks)
 	}
 }
 

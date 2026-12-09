@@ -80,10 +80,24 @@ tasks.named("createMinecraftArtifacts") {
 	dependsOn(tasks.named("stonecutterGenerate"))
 }
 
-stonecutter {
-	replacements.string(current.parsed >= "1.21.6") {
-		replace("GpuTexture", "GpuTextureView")
+tasks.named<ProcessResources>("processResources") {
+	val modId = prop("mod.id")
+	val refmapName = "$modId.mixins.refmap.json"
+
+	doLast {
+		val configFile = destinationDir.resolve("$modId.mixins.json")
+		if (configFile.exists()) {
+			@Suppress("UNCHECKED_CAST")
+			val json = groovy.json.JsonSlurper().parse(configFile) as MutableMap<String, Any?>
+			json["refmap"] = refmapName
+			configFile.writeText(
+				groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(json))
+			)
+		}
 	}
+}
+
+stonecutter {
 	replacements.string(current.parsed >= "1.21.11") {
 		replace("ResourceLocation", "Identifier")
 		replace("location()", "identifier()")

@@ -89,15 +89,15 @@ public class ColorLoader {
             String hex = element.getAsString().replace("#", "").toLowerCase();
 
             if (hex.length() == 6) {
-                int r = Mth.clamp(Integer.parseInt(hex.substring(0, 2), 16), 0, 255);
-                int g = Mth.clamp(Integer.parseInt(hex.substring(2, 4), 16), 0, 255);
-                int b = Mth.clamp(Integer.parseInt(hex.substring(4, 6), 16), 0, 255);
+                int r = Math.clamp(Integer.parseInt(hex.substring(0, 2), 16), 0, 255);
+                int g = Math.clamp(Integer.parseInt(hex.substring(2, 4), 16), 0, 255);
+                int b = Math.clamp(Integer.parseInt(hex.substring(4, 6), 16), 0, 255);
                 return ARGB.color(r, g, b);
             } else if (hex.length() == 8) {
-                int a = Mth.clamp(Integer.parseInt(hex.substring(0, 2), 16), 0, 255);
-                int r = Mth.clamp(Integer.parseInt(hex.substring(2, 4), 16), 0, 255);
-                int g = Mth.clamp(Integer.parseInt(hex.substring(4, 6), 16), 0, 255);
-                int b = Mth.clamp(Integer.parseInt(hex.substring(6, 8), 16), 0, 255);
+                int a = Math.clamp(Integer.parseInt(hex.substring(0, 2), 16), 0, 255);
+                int r = Math.clamp(Integer.parseInt(hex.substring(2, 4), 16), 0, 255);
+                int g = Math.clamp(Integer.parseInt(hex.substring(4, 6), 16), 0, 255);
+                int b = Math.clamp(Integer.parseInt(hex.substring(6, 8), 16), 0, 255);
                 return ARGB.color(a, r, g, b);
             }
 
@@ -107,15 +107,15 @@ public class ColorLoader {
         if (element.isJsonArray()) {
             JsonArray arr = element.getAsJsonArray();
             if (arr.size() == 3) {
-                int r = Mth.clamp(arr.get(0).getAsInt(), 0, 255);
-                int g = Mth.clamp(arr.get(1).getAsInt(), 0, 255);
-                int b = Mth.clamp(arr.get(2).getAsInt(), 0, 255);
+                int r = Math.clamp(arr.get(0).getAsInt(), 0, 255);
+                int g = Math.clamp(arr.get(1).getAsInt(), 0, 255);
+                int b = Math.clamp(arr.get(2).getAsInt(), 0, 255);
                 return ARGB.color(r, g, b);
             } else if (arr.size() == 4) {
-                int r = Mth.clamp(arr.get(0).getAsInt(), 0, 255);
-                int g = Mth.clamp(arr.get(1).getAsInt(), 0, 255);
-                int b = Mth.clamp(arr.get(2).getAsInt(), 0, 255);
-                int a = Mth.clamp(arr.get(3).getAsInt(), 0, 255);
+                int r = Math.clamp(arr.get(0).getAsInt(), 0, 255);
+                int g = Math.clamp(arr.get(1).getAsInt(), 0, 255);
+                int b = Math.clamp(arr.get(2).getAsInt(), 0, 255);
+                int a = Math.clamp(arr.get(3).getAsInt(), 0, 255);
                 return ARGB.color(a, r, g, b);
             }
 
@@ -130,15 +130,15 @@ public class ColorLoader {
             String hex = element.getAsString().replace("#", "").toLowerCase();
 
             if (hex.length() == 6) {
-                int r = Mth.clamp(Integer.parseInt(hex.substring(0, 2), 16), 0, 255);
-                int g = Mth.clamp(Integer.parseInt(hex.substring(2, 4), 16), 0, 255);
-                int b = Mth.clamp(Integer.parseInt(hex.substring(4, 6), 16), 0, 255);
+                int r = Math.clamp(Integer.parseInt(hex.substring(0, 2), 16), 0, 255);
+                int g = Math.clamp(Integer.parseInt(hex.substring(2, 4), 16), 0, 255);
+                int b = Math.clamp(Integer.parseInt(hex.substring(4, 6), 16), 0, 255);
                 return FastColor.ARGB32.color(r, g, b);
             } else if (hex.length() == 8) {
-                int a = Mth.clamp(Integer.parseInt(hex.substring(0, 2), 16), 0, 255);
-                int r = Mth.clamp(Integer.parseInt(hex.substring(2, 4), 16), 0, 255);
-                int g = Mth.clamp(Integer.parseInt(hex.substring(4, 6), 16), 0, 255);
-                int b = Mth.clamp(Integer.parseInt(hex.substring(6, 8), 16), 0, 255);
+                int a = Math.clamp(Integer.parseInt(hex.substring(0, 2), 16), 0, 255);
+                int r = Math.clamp(Integer.parseInt(hex.substring(2, 4), 16), 0, 255);
+                int g = Math.clamp(Integer.parseInt(hex.substring(4, 6), 16), 0, 255);
+                int b = Math.clamp(Integer.parseInt(hex.substring(6, 8), 16), 0, 255);
                 return FastColor.ARGB32.color(a, r, g, b);
             }
 
@@ -148,15 +148,15 @@ public class ColorLoader {
         if (element.isJsonArray()) {
             JsonArray arr = element.getAsJsonArray();
             if (arr.size() == 3) {
-                int r = Mth.clamp(arr.get(0).getAsInt(), 0, 255);
-                int g = Mth.clamp(arr.get(1).getAsInt(), 0, 255);
-                int b = Mth.clamp(arr.get(2).getAsInt(), 0, 255);
+                int r = Math.clamp(arr.get(0).getAsInt(), 0, 255);
+                int g = Math.clamp(arr.get(1).getAsInt(), 0, 255);
+                int b = Math.clamp(arr.get(2).getAsInt(), 0, 255);
                 return FastColor.ARGB32.color(r, g, b);
             } else if (arr.size() == 4) {
-                int r = Mth.clamp(arr.get(0).getAsInt(), 0, 255);
-                int g = Mth.clamp(arr.get(1).getAsInt(), 0, 255);
-                int b = Mth.clamp(arr.get(2).getAsInt(), 0, 255);
-                int a = Mth.clamp(arr.get(3).getAsInt(), 0, 255);
+                int r = Math.clamp(arr.get(0).getAsInt(), 0, 255);
+                int g = Math.clamp(arr.get(1).getAsInt(), 0, 255);
+                int b = Math.clamp(arr.get(2).getAsInt(), 0, 255);
+                int a = Math.clamp(arr.get(3).getAsInt(), 0, 255);
                 return FastColor.ARGB32.color(a, r, g, b);
             }
 

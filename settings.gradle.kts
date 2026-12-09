@@ -19,7 +19,7 @@ pluginManagement {
 
 plugins {
 	id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
-	id("dev.kikugie.stonecutter") version "0.9"
+	id("dev.kikugie.stonecutter") version "0.9.2"
 }
 
 stonecutter {
@@ -27,27 +27,42 @@ stonecutter {
 		fun match(version: String, vararg loaders: String) {
 			loaders.forEach { loader ->
 				val buildscriptName = when {
-					!version.startsWith("1") && loader == "fabric" -> "build.fabric-m.gradle.kts"
-					loader == "forge" && (!version.equals("1.20") &&(version.startsWith("1.20") || version.startsWith("1.21") || !version.startsWith("1"))) -> "build.forge21.gradle.kts"
+					!version.startsWith("1.") && loader == "fabric" -> "build.fabric-m.gradle.kts"
+					loader == "forge" && eval(version, ">1.20.1") -> "build.forge-m.gradle.kts"
 					else -> "build.$loader.gradle.kts"
 				}
-
 				version("$version-$loader", version).buildscript = buildscriptName
 			}
 		}
 
-		match("26.3", "fabric", "neoforge")
-//		match("26.2", "fabric", "neoforge")
-//		match("26.1", "fabric", "forge", "neoforge")
+		val activeVer = "26.4-fabric"
+		val dev = true
+		val reduced = true
 
-//		match("1.21.11", "fabric", "forge", "neoforge")
-//		match("1.21.9", "fabric", "forge", "neoforge")
-//		match("1.21.6", "fabric", "forge", "neoforge")
-//		match("1.21.5", "fabric", "forge", "neoforge")
-//		match("1.21.4", "fabric", "forge", "neoforge")
-//		match("1.21.2", "fabric", "forge", "neoforge")
-//		match("1.21", "fabric", "forge", "neoforge")
+		if (dev) {
+			val version = activeVer.split("-")[0]
+			val loader = activeVer.split("-")[1]
 
-		vcsVersion = "26.3-fabric"
+			match(version, loader)
+			vcsVersion = activeVer
+		} else if (reduced) {
+			match("26.4", "fabric", "neoforge")
+			vcsVersion = "26.4-fabric"
+		} else {
+			match("26.4", "fabric", "neoforge")
+			match("26.3", "fabric", "neoforge")
+//			match("26.2", "fabric", "neoforge")
+//			match("26.1", "fabric", "forge", "neoforge")
+//
+//			match("1.21.11", "fabric", "forge", "neoforge")
+//			match("1.21.9", "fabric", "forge", "neoforge")
+//			match("1.21.6", "fabric", "forge", "neoforge")
+//			match("1.21.5", "fabric", "forge", "neoforge")
+//			match("1.21.4", "fabric", "forge", "neoforge")
+//			match("1.21.2", "fabric", "forge", "neoforge")
+//			match("1.21", "fabric", "forge", "neoforge")
+
+			vcsVersion = "26.4-fabric"
+		}
 	}
 }

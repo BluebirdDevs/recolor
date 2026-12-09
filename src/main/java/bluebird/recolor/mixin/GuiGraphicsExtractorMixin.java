@@ -15,9 +15,11 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 /*@Mixin(GuiGraphics.class)
 *///?}
 public class GuiGraphicsExtractorMixin {
-    //? if > 26.2 {
-    @ModifyArg(method = "itemCooldown", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;fill(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;IIIII)V"), index = 5)
-    //?} else if >= 26.1 {
+    //? if >= 26.4 {
+    @ModifyArg(method = "itemCooldown", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;fill(Lnet/minecraft/client/gui/GuiPipeline;IIIII)V"), index = 5)
+    //?} else if > 26.2 {
+    /*@ModifyArg(method = "itemCooldown", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;fill(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;IIIII)V"), index = 5)
+    *///?} else if >= 26.1 {
     /*@ModifyArg(method = "itemCooldown", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;fill(Lcom/mojang/blaze3d/pipeline/RenderPipeline;IIIII)V"), index = 5)
      *///?} else if >= 1.21.6 {
     /*@ModifyArg(method = "renderItemCooldown", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphics;fill(Lcom/mojang/blaze3d/pipeline/RenderPipeline;IIIII)V"), index = 5)

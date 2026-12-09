@@ -57,9 +57,6 @@ tasks.named("createMinecraftArtifacts") {
 }
 
 stonecutter {
-	replacements.string(current.parsed >= "1.21.6") {
-		replace("GpuTexture", "GpuTextureView")
-	}
 	replacements.string(current.parsed >= "1.21.11") {
 		replace("ResourceLocation", "Identifier")
 		replace("location()", "identifier()")

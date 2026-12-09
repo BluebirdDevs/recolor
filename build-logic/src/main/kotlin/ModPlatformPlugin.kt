@@ -30,7 +30,7 @@ fun Project.env(variable: String): String? {
 
 	val envFile = rootProject.file(".env")
 	if (envFile.exists()) {
-		val props = java.util.Properties()
+		val props = Properties()
 		envFile.inputStream().use { props.load(it) }
 		value = props.getProperty(variable)
 		if (value != null) return value
@@ -416,6 +416,7 @@ abstract class ModPlatformPlugin @Inject constructor() : Plugin<Project> {
 		projectId = project.prop("publish.modrinth.id")
 		this.accessToken = accessToken
 		minecraftVersions.addAll(listOf(currentVersion) + additionalVersions)
+
 		environment = ModrinthEnvironment.CLIENT_ONLY
 
 		if (!staging) {

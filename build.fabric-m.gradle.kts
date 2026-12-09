@@ -23,18 +23,9 @@ loom {
 	accessWidenerPath = rootProject.file("src/main/resources/aw/${stonecutter.current.version}.accesswidener")
 	runs.named("client") {
 		client()
-		ideConfigGenerated(true)
-		runDir = "run/"
-		environment = "client"
-		programArgs("--username=Player")
-		configName = "Fabric Client"
 	}
 	runs.named("server") {
 		server()
-		ideConfigGenerated(true)
-		runDir = "run/"
-		environment = "server"
-		configName = "Fabric Server"
 	}
 }
 
@@ -58,9 +49,6 @@ dependencies {
 }
 
 stonecutter {
-	replacements.string(current.parsed >= "1.21.6") {
-		replace("GpuTexture", "GpuTextureView")
-	}
 	replacements.string(current.parsed >= "1.21.11") {
 		replace("ResourceLocation", "Identifier")
 		replace("location()", "identifier()")
