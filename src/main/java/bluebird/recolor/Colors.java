@@ -17,7 +17,7 @@ public class Colors {
     public static int cooldown = Integer.MAX_VALUE;
     public static int slotDragBackground = -2130706433;
 
-    // World, Resource Pack, and Server list icons hover background
+    // Hover backgrounds for the following: Social Menu Player Head, World, Resource Pack, and Server List
     public static int previewIconHover = -1601138544;
 
     public static int containerTitle = -12566464;
@@ -27,8 +27,10 @@ public class Colors {
     public static int loadingScreen = ARGB.color(255, 239, 50, 61); // ARGB.color(255, 239, 50, 61);
     public static int loadingScreenMonochrome = ARGB.color(255, 0, 0, 0);
 
-    public static int socialInteractionsPlayerBackground = ARGB.color(255, 74, 74, 74);
+    //? < 26.4 {
+    /*public static int socialInteractionsPlayerBackground = ARGB.color(255, 74, 74, 74);
     public static int socialInteractionsPlayerBackgroundHidden = ARGB.color(255, 48, 48, 48);
+    *///?}
     //?} else {
     /*public static int loadingScreen = FastColor.ARGB32.color(255, 239, 50, 61); // ARGB.color(255, 239, 50, 61);
     public static int loadingScreenMonochrome = FastColor.ARGB32.color(255, 0, 0, 0);

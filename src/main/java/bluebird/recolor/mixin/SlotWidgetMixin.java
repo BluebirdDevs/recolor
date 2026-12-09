@@ -1,9 +1,9 @@
 package bluebird.recolor.mixin;
 
-import net.minecraft.client.gui.components.inventory.SlotWidget;
 import org.spongepowered.asm.mixin.Mixin;
 //? >= 26.4 {
 import bluebird.recolor.Colors;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 
@@ -16,6 +16,7 @@ public class SlotWidgetMixin {
     }
 }
 //?} else {
-/*@Mixin(SlotWidget.class)
+/*import net.minecraft.client.Minecraft;
+@Mixin(Minecraft.class)
 public class SlotWidgetMixin {}
 *///?}

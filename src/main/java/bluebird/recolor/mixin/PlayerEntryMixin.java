@@ -1,6 +1,9 @@
 package bluebird.recolor.mixin;
+
+import org.spongepowered.asm.mixin.Mixin;
 //? < 26.4 {
 /*import bluebird.recolor.Colors;
+import net.minecraft.client.gui.screens.social.PlayerEntry;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 
@@ -31,7 +34,6 @@ public class PlayerEntryMixin {
 *///?} else {
 import bluebird.recolor.Colors;
 import net.minecraft.client.gui.screens.friends.FriendEntry;
-import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 

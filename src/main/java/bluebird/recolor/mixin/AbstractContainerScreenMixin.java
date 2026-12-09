@@ -19,12 +19,14 @@ public class AbstractContainerScreenMixin {
         return Colors.containerTitle;
     }
 
-    //? if < 26.4 {
-    /*@ModifyArg(method = "extractSlot", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;fill(IIIII)V"), index = 4)
-    *///?} else if <= 1.21.11 {
-    /*@ModifyArg(method = "renderSlot", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphics;fill(IIIII)V"), index = 4)
-    *///?}
+    //? < 26.4 {
+    /*//? if >= 26.1 {
+    @ModifyArg(method = "extractSlot", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;fill(IIIII)V"), index = 4)
+    //?} else if <= 1.21.11 {
+    /^@ModifyArg(method = "renderSlot", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphics;fill(IIIII)V"), index = 4)
+    ^///?}
     public int extractslotbackgruond(int color) {
         return Colors.slotDragBackground;
     }
+    *///?}
 }

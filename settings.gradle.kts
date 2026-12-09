@@ -36,7 +36,7 @@ stonecutter {
 		}
 
 		val activeVer = "26.4-fabric"
-		val dev = true
+		val dev = false
 		val reduced = true
 
 		if (dev) {

@@ -1,2 +1,2 @@
 - Fix refmap error in logs
-- 26.4 support
+- 26.4 support: socialInteraction colors are no longer used
